@@ -197,9 +197,19 @@ def test_stream_late_events_dropped_and_lateness_buffers():
     tolerant = StreamProcessor(view, allowed_lateness_s=40)
     tolerant.process_many(events)
     assert tolerant.metrics.dropped_late == 0
-    assert tolerant.metrics.released == 1  # watermark is 10: ts=20 and ts=50 wait
+    assert tolerant.metrics.released == 0  # watermark is 9: everything waits
     tolerant.flush()
     assert tolerant.read("a")["x_count_100s"] == 3.0
+
+
+def test_same_timestamp_events_are_not_late_but_boundary_is():
+    view = FeatureView("v", "e", (Aggregation("x", "count", 100),))
+    sp = StreamProcessor(view, allowed_lateness_s=0)
+    sp.process_many([Event("a", 10, {"x": 1}), Event("a", 10, {"x": 1})])
+    assert sp.metrics.dropped_late == 0 and sp.watermark == 9
+    sp.process(Event("a", 20, {"x": 1}))
+    assert sp.read("a")["x_count_100s"] == 2.0  # read at watermark 19 is final
+    assert sp.process(Event("a", 19, {"x": 1})) is False  # ts <= watermark: late
 
 
 def test_materialized_mode_is_stale_raw_mode_is_not():
@@ -211,6 +221,8 @@ def test_materialized_mode_is_stale_raw_mode_is_not():
     assert sp.read("a", t=100, mode="materialized")["x_count_10s"] == 1.0
     ttl = StreamProcessor(view, ttl_s=10)
     ttl.process(Event("a", 0, {"x": 1}))
+    ttl.flush()
+    assert ttl.read("a", t=5, mode="materialized")["x_count_10s"] == 1.0
     assert ttl.read("a", t=100, mode="materialized")["x_count_10s"] == 0.0
     with pytest.raises(ValueError):
         sp.read("a", mode="bogus")

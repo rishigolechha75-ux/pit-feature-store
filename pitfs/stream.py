@@ -4,11 +4,13 @@ Events arrive in *arrival order*, which differs from *event-time order* when
 producers are delayed. The processor keeps a min-heap reorder buffer and a
 watermark::
 
-    watermark = max(event ts seen so far) - allowed_lateness
+    watermark = max(event ts seen so far) - allowed_lateness - 1
 
-Every buffered event with ``ts <= watermark`` is released in timestamp order
-to the window state and the online stores. An event that arrives with
-``ts < watermark`` is *late*: the windows have already moved past it, so it is
+The watermark is a completeness promise: every event with ``ts <= watermark``
+has been seen. Buffered events with ``ts <= watermark`` are released in
+timestamp order to the window state and the online stores, so a read at
+``t = watermark`` is final. An event that arrives with ``ts <= watermark`` is
+*late*: the windows have already moved past it, so it is
 dropped and counted (a production system would route it to a side output and
 backfill offline).
 
@@ -58,7 +60,7 @@ class StreamProcessor:
         """Consume one event. Returns ``False`` if it was dropped as late."""
         self.offset += 1
         self.metrics.received += 1
-        if self.watermark is not None and event.ts < self.watermark:
+        if self.watermark is not None and event.ts <= self.watermark:
             self.metrics.dropped_late += 1
             if len(self.metrics.late_examples) < 5:
                 self.metrics.late_examples.append((event.entity, event.ts, self.watermark))
@@ -68,7 +70,7 @@ class StreamProcessor:
         self.metrics.max_buffer = max(self.metrics.max_buffer, len(self.buffer))
         if self.max_ts is None or event.ts > self.max_ts:
             self.max_ts = event.ts
-            wm = self.max_ts - self.lateness
+            wm = self.max_ts - self.lateness - 1  # -1: items sharing max_ts may still come
             self.watermark = wm if self.watermark is None else max(self.watermark, wm)
         self._release(self.watermark)
         return True

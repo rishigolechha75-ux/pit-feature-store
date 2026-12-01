@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Run tests
+        run: python -m pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t pit-feature-store:ci .
+      - name: Smoke test the API container
+        run: |
+          docker run -d --name fs -p 8000:8000 pit-feature-store:ci
+          for i in $(seq 1 30); do curl -fs localhost:8000/health && break; sleep 1; done
+          curl -fs -X POST localhost:8000/events -H 'content-type: application/json' \
+            -d '{"events":[{"entity":"c1","ts":100,"values":{"amount":5,"quantity":1,"price":5}}]}'
+          curl -fs -X POST localhost:8000/flush
+          curl -fs localhost:8000/features/c1

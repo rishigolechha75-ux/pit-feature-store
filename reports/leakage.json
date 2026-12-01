@@ -1,0 +1,45 @@
+{
+  "machine": "Darwin arm64 / Python 3.11.16",
+  "dataset": "UCI Online Retail II (CC BY 4.0)",
+  "task": "will the customer purchase again within 30 days of this invoice",
+  "cutoff": "2011-03-01",
+  "n_train": 20667,
+  "n_test": 12323,
+  "train_positive_rate": 0.4743,
+  "test_positive_rate": 0.4603,
+  "n_features": 18,
+  "results": {
+    "pit_model_offline": {
+      "auc": 0.7988,
+      "auc_ci95": [
+        0.7922,
+        0.8071
+      ],
+      "avg_precision": 0.8069
+    },
+    "leaky_model_offline": {
+      "auc": 0.8103,
+      "auc_ci95": [
+        0.8034,
+        0.8191
+      ],
+      "avg_precision": 0.8157
+    },
+    "leaky_model_served_pit_features": {
+      "auc": 0.7527,
+      "auc_ci95": [
+        0.7444,
+        0.7608
+      ],
+      "avg_precision": 0.7639
+    },
+    "heuristic_count_90d": {
+      "auc": 0.728,
+      "auc_ci95": [
+        0.7192,
+        0.7352
+      ],
+      "avg_precision": 0.723
+    }
+  }
+}

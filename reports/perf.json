@@ -1,0 +1,23 @@
+{
+  "machine": "Darwin arm64 / Python 3.11.16",
+  "n_events": 805549,
+  "n_queries": 34064,
+  "pit_join_s": 0.417,
+  "rolling_merge_asof_s": 3.567,
+  "bruteforce_ms_per_query_entity_scan": 0.896,
+  "pit_join_ms_per_query_at_full_scale": 0.01224,
+  "pit_join_s_for_brute_sample": 0.3067,
+  "n_brute_queries": 2000,
+  "stream_in_order_events_per_s": 54990.0,
+  "online_read_materialized_us": {
+    "p50": 0.75,
+    "p95": 1.79,
+    "p99": 2.33
+  },
+  "online_read_raw_us": {
+    "p50": 168.81,
+    "p95": 1820.03,
+    "p99": 4182.36
+  },
+  "raw_store_events_retained": 557653
+}

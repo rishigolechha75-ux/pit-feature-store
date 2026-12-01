@@ -1,0 +1,133 @@
+{
+  "machine": "Darwin arm64 / Python 3.11.16",
+  "n_events": 805549,
+  "checkpoint_every": 20000,
+  "sample_per_checkpoint": 50,
+  "runs": [
+    {
+      "allowed_lateness_s": 0,
+      "dropped_late": 63207,
+      "drop_rate": 0.078465,
+      "max_reorder_buffer": 543,
+      "events_per_s": 100475.3,
+      "replay_wall_s": 8.68,
+      "n_queries": 2000,
+      "raw_vs_offline_same_events": {
+        "cell_mismatch_rate": 0.0,
+        "row_mismatch_rate": 0.0
+      },
+      "raw_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.058833,
+        "row_mismatch_rate": 0.175
+      },
+      "materialized_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.633056,
+        "row_mismatch_rate": 0.938
+      },
+      "rolling_merge_asof_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.590333,
+        "row_mismatch_rate": 0.919
+      }
+    },
+    {
+      "allowed_lateness_s": 300,
+      "dropped_late": 34713,
+      "drop_rate": 0.043092,
+      "max_reorder_buffer": 545,
+      "events_per_s": 67984.5,
+      "replay_wall_s": 12.88,
+      "n_queries": 2000,
+      "raw_vs_offline_same_events": {
+        "cell_mismatch_rate": 0.0,
+        "row_mismatch_rate": 0.0
+      },
+      "raw_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.035889,
+        "row_mismatch_rate": 0.1195
+      },
+      "materialized_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.613083,
+        "row_mismatch_rate": 0.932
+      },
+      "rolling_merge_asof_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.585889,
+        "row_mismatch_rate": 0.9175
+      }
+    },
+    {
+      "allowed_lateness_s": 3600,
+      "dropped_late": 23364,
+      "drop_rate": 0.029004,
+      "max_reorder_buffer": 1851,
+      "events_per_s": 55168.0,
+      "replay_wall_s": 15.8,
+      "n_queries": 2000,
+      "raw_vs_offline_same_events": {
+        "cell_mismatch_rate": 0.0,
+        "row_mismatch_rate": 0.0
+      },
+      "raw_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.019333,
+        "row_mismatch_rate": 0.063
+      },
+      "materialized_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.602667,
+        "row_mismatch_rate": 0.9175
+      },
+      "rolling_merge_asof_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.588833,
+        "row_mismatch_rate": 0.906
+      }
+    },
+    {
+      "allowed_lateness_s": 21600,
+      "dropped_late": 790,
+      "drop_rate": 0.000981,
+      "max_reorder_buffer": 5323,
+      "events_per_s": 52263.2,
+      "replay_wall_s": 16.6,
+      "n_queries": 2000,
+      "raw_vs_offline_same_events": {
+        "cell_mismatch_rate": 0.0,
+        "row_mismatch_rate": 0.0
+      },
+      "raw_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.000611,
+        "row_mismatch_rate": 0.002
+      },
+      "materialized_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.601,
+        "row_mismatch_rate": 0.92
+      },
+      "rolling_merge_asof_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.600639,
+        "row_mismatch_rate": 0.9195
+      }
+    },
+    {
+      "allowed_lateness_s": 86400,
+      "dropped_late": 0,
+      "drop_rate": 0.0,
+      "max_reorder_buffer": 5725,
+      "events_per_s": 54270.4,
+      "replay_wall_s": 16.37,
+      "n_queries": 2000,
+      "raw_vs_offline_same_events": {
+        "cell_mismatch_rate": 0.0,
+        "row_mismatch_rate": 0.0
+      },
+      "raw_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.0,
+        "row_mismatch_rate": 0.0
+      },
+      "materialized_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.586806,
+        "row_mismatch_rate": 0.9145
+      },
+      "rolling_merge_asof_vs_offline_all_events": {
+        "cell_mismatch_rate": 0.586806,
+        "row_mismatch_rate": 0.9145
+      }
+    }
+  ]
+}
